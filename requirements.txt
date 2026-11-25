@@ -3,11 +3,10 @@ pdfplumber
 langchain-text-splitters
 faiss-cpu
 scikit-learn
-langchain
 langchain-core
 langchain-community
 rank-bm25
 groq
 python-dotenv
 docx2txt
-requests
+google-genai

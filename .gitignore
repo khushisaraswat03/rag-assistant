@@ -3,3 +3,5 @@ venv/
 __pycache__/
 *.pyc
 .streamlit/
+# embedding cache from explore scripts
+.cache/

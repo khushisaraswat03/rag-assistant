@@ -1,54 +1,93 @@
 # Personal Knowledge Assistant (RAG Chatbot)
 
-A Retrieval-Augmented Generation (RAG) system that lets you upload a PDF and ask natural-language questions about its content. The app retrieves the most relevant passages from the document and uses them to generate a grounded answer — entirely with free, local models (no API keys required).
+A Retrieval-Augmented Generation (RAG) chatbot where you upload a document (PDF, DOCX, TXT or CSV) and ask questions about it in a normal chat interface. Instead of sending your whole file to an LLM, the app searches the document for the few passages that actually matter and sends only those along with your question, so the answers stay grounded in the file and every sentence points back to the chunk it came from.
+
+I built this to understand how a RAG pipeline works end to end rather than just calling a library that does everything, so most of the retrieval logic (hybrid search, rank fusion, deduplication) is written out by hand.
 
 ## Features
 
-- **PDF ingestion**: upload any PDF and extract its text automatically.
-- **Chunking**: splits document text into overlapping chunks using LangChain's `RecursiveCharacterTextSplitter` for better retrieval precision.
-- **Semantic search**: embeds chunks with `all-MiniLM-L6-v2` (Sentence-Transformers) and indexes them with FAISS for fast similarity search.
-- **Local answer generation**: uses `google/flan-t5-base` to generate answers grounded in retrieved context — fully offline, no external API costs.
-- **Interactive UI**: Streamlit app with file upload, live Q&A, and an expandable panel to inspect exactly which chunks were retrieved for each answer.
-- **Cached model/document loading** for fast repeated queries within a session.
+- **Multi-format ingestion**: PDF, DOCX, TXT and CSV. PDFs are parsed with `pdfplumber`, the rest use LangChain community loaders.
+- **Chunking**: text is split into 400-character chunks with 50 characters of overlap using LangChain's `RecursiveCharacterTextSplitter`. The overlap stops sentences from getting cut in half at chunk boundaries.
+- **Hybrid retrieval**: two indexes are built for every document, a TF-IDF vector index in FAISS (inner product) and a BM25 keyword index. Both are searched for each query.
+- **Reciprocal Rank Fusion**: the two ranked lists are merged with RRF (k = 60) instead of trying to compare scores from two different scoring systems directly. Near-duplicate chunks are filtered out, and the top 4 survivors become the context.
+- **Follow-up questions**: before retrieval, a cheap LLM call rewrites your question into a standalone one using the last few messages. So "what about the second one?" gets turned into a full question that actually works as a search query.
+- **Inline citations**: retrieved chunks are labelled `[Source Block 1]`, `[Source Block 2]` etc., and the model is instructed to cite the block number after each fact it states.
+- **Streaming answers** in a chat UI, plus an expandable panel that shows the rewritten search query and the exact chunks that were retrieved, so you can check whether a bad answer was a retrieval problem or a generation problem.
 
 ## Tech Stack
 
-| Component       | Tool                                       |
-| --------------- | ------------------------------------------ |
-| Text extraction | PyPDF                                      |
-| Chunking        | LangChain Text Splitters                   |
-| Embeddings      | Sentence-Transformers (`all-MiniLM-L6-v2`) |
-| Vector store    | FAISS                                      |
-| Generation      | Hugging Face Transformers (`flan-t5-base`) |
-| UI              | Streamlit                                  |
+| Component        | Tool                                          |
+| ---------------- | --------------------------------------------- |
+| Text extraction  | pdfplumber, LangChain community loaders       |
+| Chunking         | LangChain Text Splitters                      |
+| Dense retrieval  | scikit-learn TF-IDF (384 features) + FAISS    |
+| Sparse retrieval | rank-bm25 (`BM25Okapi`)                       |
+| Fusion           | Reciprocal Rank Fusion (written manually)     |
+| Generation       | Groq API (`llama-3.1-8b-instant`)             |
+| UI               | Streamlit                                     |
 
 ## How It Works
 
-**Ingestion (once per document):**
-PDF upload → text extraction → chunking → embedding → FAISS index
+**Ingestion (runs once per uploaded file):**
 
-**Query (per question):**
-User question → query embedding → top-k retrieval from FAISS → context + question assembled into a prompt → Flan-T5 generates the answer
+```
+file upload → text extraction → chunking (400 / 50)
+           → TF-IDF vectors → FAISS index
+           → tokenised chunks → BM25 index
+```
+
+Both indexes are kept in `st.session_state`, keyed on the filename, so asking a second question about the same file does not rebuild anything.
+
+**Query (runs per question):**
+
+```
+question → (rewritten into a standalone question if there's chat history)
+        → FAISS search + BM25 search
+        → Reciprocal Rank Fusion → dedupe → top 4 chunks
+        → chunks tagged as Source Blocks + question → Llama 3.1 → streamed answer with citations
+```
 
 ## Getting Started
+
+You need a Groq API key (the free tier is enough). Get one from [console.groq.com](https://console.groq.com).
 
 ```bash
 git clone <repo-url>
 cd <repo-folder>
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-streamlit run app.py
 ```
 
-Then open the local URL Streamlit prints in your browser, upload a PDF, and start asking questions.
+Then add your key. For local runs, make a `.env` file in the project root:
+
+```
+GROQ_API_KEY=your_key_here
+```
+
+If you're deploying on Streamlit Cloud, put the same key in `.streamlit/secrets.toml` or in the app's Secrets settings instead. Both files are gitignored, so the key never gets committed.
+
+Run the app:
+
+```bash
+streamlit run streamlit.py
+```
+
+Open the local URL Streamlit prints, upload a document, and start asking questions.
 
 ## Known Limitations
 
-- `flan-t5-base` has a limited input context window, so very long retrieved contexts can get truncated.
-- Single-turn Q&A only — no conversation memory across questions yet.
-- Retrieval is pure dense vector similarity; no keyword/hybrid search or reranking yet.
-- No formal evaluation pipeline yet — retrieval and answer quality have been assessed manually.
-- Currently supports PDF only.
+Being honest about what this does not do yet:
+
+- **TF-IDF is not real semantic search.** The deployed app uses TF-IDF vectors for the dense side, which matches on words rather than meaning, so a question phrased completely differently from the document can retrieve poorly. I switched to TF-IDF from MiniLM embeddings to keep the memory footprint small enough for free-tier deployment. Moving back to sentence embeddings is the single biggest improvement left.
+- **No reranking.** I tried a cross-encoder reranker on top of the fused results, and it did improve the ordering, but it was too heavy to keep in the deployed version. Right now the RRF ranking is final.
+- **Nothing is persisted.** Both indexes live in memory and are rebuilt from scratch every session. There's no vector database, and no way to query across multiple documents at once.
+- **BM25 tokenisation is very basic** (lowercase and split on spaces), so no stemming and punctuation stays attached to words.
+- **PDF text only.** Tables lose their structure, and scanned PDFs return nothing because there's no OCR.
+- **Answers are capped** at 300 tokens and the prompt forces paragraph-form answers, which is deliberate, but it means genuinely long answers get cut off.
+- **Citations point to source blocks, not pages.** Page numbers aren't tracked during extraction, so you can see which chunk a claim came from but not where it sits in the original file.
+- **No evaluation pipeline.** Retrieval and answer quality have only been checked manually. Building a small set of question/answer pairs and measuring hit rate is the next thing on my list.
 
 ## Author
 
-Built by Khushi Saraswat as part of ongoing work in applied NLP and retrieval-augmented systems.
+Built by Khushi Saraswat while learning applied NLP and retrieval-augmented systems.
