@@ -10,3 +10,5 @@ groq
 python-dotenv
 docx2txt
 google-genai
+qdrant-client
+python-docx

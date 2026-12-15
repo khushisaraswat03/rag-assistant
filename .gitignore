@@ -5,3 +5,6 @@ __pycache__/
 .streamlit/
 # embedding cache from explore scripts
 .cache/
+
+# local Qdrant data (dev mode)
+.qdrant/

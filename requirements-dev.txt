@@ -1,0 +1,3 @@
+-r requirements.txt
+pytest
+reportlab   # generates small PDFs with real tables for the ingestion tests
