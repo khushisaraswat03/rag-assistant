@@ -93,23 +93,36 @@ def _embed_batch(texts: list[str], task_type: str) -> list[list[float]]:
     raise RuntimeError("unreachable")
 
 
-def embed_texts(texts: list[str], task: str) -> np.ndarray:
+def embed_texts(texts: list[str], task: str, cache=None) -> np.ndarray:
     """Embed a list of texts.
 
     task: "document" when storing chunks, "query" when searching.
+    cache: optional rag.cache.EmbeddingCache. Texts already in the cache are
+           not sent to the API; new vectors are written back to it.
     Returns an array of shape (len(texts), 768), each row normalized to length 1.
     """
     if task not in TASK_TYPES:
         raise ValueError(f"task must be one of {list(TASK_TYPES)}, got {task!r}")
     if not texts:
         return np.zeros((0, DIMENSIONS), dtype=np.float32)
+    task_type = TASK_TYPES[task]
 
-    vectors: list[list[float]] = []
-    for start in range(0, len(texts), BATCH_SIZE):
-        batch = texts[start:start + BATCH_SIZE]
-        vectors.extend(_embed_batch(batch, TASK_TYPES[task]))
+    # Work out which texts still need the API. With no cache, all of them.
+    keys = [cache.key(t, MODEL, DIMENSIONS, task_type) for t in texts] if cache is not None else [None] * len(texts)
+    cached = cache.get_many(keys) if cache is not None else {}
+    todo = [i for i, k in enumerate(keys) if k not in cached]
 
-    return normalize(np.array(vectors, dtype=np.float32))
+    fresh: dict[int, np.ndarray] = {}
+    for start in range(0, len(todo), BATCH_SIZE):
+        idx = todo[start:start + BATCH_SIZE]
+        batch = [texts[i] for i in idx]
+        vecs = normalize(np.array(_embed_batch(batch, task_type), dtype=np.float32))
+        fresh.update(zip(idx, vecs))
+    if cache is not None and fresh:
+        cache.put_many({keys[i]: v for i, v in fresh.items()})
+
+    rows = [cached[keys[i]] if keys[i] in cached else fresh[i] for i in range(len(texts))]
+    return np.vstack(rows).astype(np.float32)
 
 
 def embed_query(text: str) -> np.ndarray:

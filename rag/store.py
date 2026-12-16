@@ -101,6 +101,7 @@ def _to_stored(payload: dict, score: float | None = None) -> StoredChunk:
 class VectorStore:
     def __init__(self, url: str | None = None, api_key: str | None = None, path: str = ".qdrant"):
         url = url or os.getenv("QDRANT_URL")
+        self._is_server = bool(url)
         if url:
             self.client = QdrantClient(url=url, api_key=api_key or os.getenv("QDRANT_API_KEY"))
         elif path == ":memory:":
@@ -121,7 +122,10 @@ class VectorStore:
             },
         )
         # Payload indexes make filtering fast (and Qdrant Cloud requires them
-        # for filtered search on large collections). Local mode ignores them.
+        # for filtered search on large collections). Local mode has no such
+        # indexes and warns if asked, so only create them against a server.
+        if not self._is_server:
+            return
         for field, schema in (
             ("session_id", models.PayloadSchemaType.KEYWORD),
             ("doc_id", models.PayloadSchemaType.KEYWORD),
