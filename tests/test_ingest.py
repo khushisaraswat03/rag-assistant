@@ -88,6 +88,18 @@ def test_heading_sets_breadcrumb_and_closes_chunk():
     assert [c.page for c in chunks] == [1, 2]
 
 
+def test_table_of_contents_is_dropped():
+    blocks = [
+        Block(HEADING, "Contents", level=1), Block(HEADING, "Part A", level=2),
+        Block(PARAGRAPH, "1. Intro .... 3\n2. Methods .... 7", page=2),
+        Block(HEADING, "Intro", level=1), Block(PARAGRAPH, "Real text.", page=3),
+    ]
+    chunks = chunk_blocks(blocks, min_chars=0)
+    assert [c.section for c in chunks] == ["Intro"]
+    kept = chunk_blocks(blocks, min_chars=0, skip_sections=frozenset())
+    assert [c.section for c in kept] == ["Contents > Part A", "Intro"]
+
+
 def test_sibling_heading_replaces_crumb_at_same_level():
     blocks = [
         Block(HEADING, "A", level=1), Block(HEADING, "A1", level=2), Block(PARAGRAPH, "x" * 50),

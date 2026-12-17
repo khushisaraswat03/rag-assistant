@@ -24,8 +24,10 @@ from pathlib import Path
 from typing import Callable
 
 from rag.cache import EmbeddingCache
-from rag.embeddings import BATCH_SIZE, embed_query, embed_texts
+from rag.embeddings import BATCH_SIZE, embed_texts
 from rag.ingest import Chunk, ingest_file
+from rag.rerank import Reranker
+from rag.retrieval import MODES, retrieve
 from rag.store import StoredChunk, VectorStore
 
 Progress = Callable[[str], None]   # called with a short status line
@@ -98,9 +100,12 @@ def index_file(path: str | Path, session_id: str, store: VectorStore,
 
 
 def search(query: str, session_id: str, store: VectorStore,
-           doc_ids: list[str] | None = None, limit: int = 5) -> list[StoredChunk]:
-    """Dense search only. Hybrid (BM25 + RRF) and reranking come next."""
-    return store.search(embed_query(query), session_id, doc_ids=doc_ids, limit=limit)
+           doc_ids: list[str] | None = None, limit: int = 5, mode: str = "hybrid",
+           reranker: Reranker | None = None, candidates: int = 20) -> list[StoredChunk]:
+    """Top chunks for a question: hybrid (dense + BM25, RRF-fused) by default,
+    reranked by a cross-encoder when one is passed. See rag.retrieval."""
+    return retrieve(query, session_id, store, doc_ids=doc_ids, k=limit, mode=mode,
+                    candidates=candidates, reranker=reranker).chunks
 
 
 # ---------------------------------------------------------------------------
@@ -130,10 +135,13 @@ def _main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("delete", help="remove a document by doc_id")
     p.add_argument("doc_id")
 
-    p = sub.add_parser("search", help="dense search over the session's documents")
+    p = sub.add_parser("search", help="search the session's documents")
     p.add_argument("query")
     p.add_argument("-k", type=int, default=5)
     p.add_argument("--doc", action="append", help="restrict to this doc_id (repeatable)")
+    p.add_argument("--mode", choices=MODES, default="hybrid")
+    p.add_argument("--candidates", type=int, default=20, help="top-N per retriever before fusion")
+    p.add_argument("--no-rerank", action="store_true", help="return the fused order, skip the cross-encoder")
 
     args = ap.parse_args(argv)
     store = VectorStore(path=args.qdrant)
@@ -160,9 +168,15 @@ def _main(argv: list[str] | None = None) -> int:
         print(f"deleted {args.doc_id}")
 
     elif args.cmd == "search":
-        hits = search(args.query, args.session, store, doc_ids=args.doc, limit=args.k)
-        for i, h in enumerate(hits, 1):
-            print(f"\n[{i}] score={h.score:.3f}  {h.citation}")
+        t0 = time.perf_counter()
+        result = retrieve(args.query, args.session, store, doc_ids=args.doc, k=args.k,
+                          mode=args.mode, candidates=args.candidates,
+                          reranker=None if args.no_rerank else Reranker())
+        stage = "fused" if args.no_rerank else "reranked"
+        print(f"{args.mode}, {len(result.fused)} candidates, {stage}  ({time.perf_counter() - t0:.1f}s)")
+        for i, h in enumerate(result.chunks, 1):
+            via = "+".join(result.found_by.get((h.doc_id, h.chunk_index), []))
+            print(f"\n[{i}] score={h.score:.3f}  via={via}  {h.citation}")
             print(h.text[:300] + ("..." if len(h.text) > 300 else ""))
     return 0
 

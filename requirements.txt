@@ -12,3 +12,6 @@ docx2txt
 google-genai
 qdrant-client
 python-docx
+# Reranker (rag/rerank.py). Install the CPU build of torch first to avoid the
+# multi-GB CUDA wheels:  pip install torch --index-url https://download.pytorch.org/whl/cpu
+sentence-transformers

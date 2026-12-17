@@ -399,8 +399,20 @@ def _split_table(text: str, max_chars: int) -> list[str]:
     return pieces
 
 
+# Top-level headings whose content is navigation, not knowledge. A table of
+# contents names every topic once, so it sits near *every* query in embedding
+# space and even a cross-encoder rates it well when the question text appears
+# in it verbatim. Dropping it at ingestion beats fighting it at retrieval.
+SKIP_SECTIONS = frozenset({"contents", "table of contents", "index"})
+
+
+def _is_navigation(section: str, skip: frozenset[str]) -> bool:
+    top = section.split(" > ", 1)[0].strip().rstrip(":").lower()
+    return top in skip
+
+
 def chunk_blocks(blocks: list[Block], max_chars: int = 1200, min_chars: int = 200,
-                 overlap_sentences: int = 1) -> list[Chunk]:
+                 overlap_sentences: int = 1, skip_sections: frozenset[str] = SKIP_SECTIONS) -> list[Chunk]:
     """Group blocks into chunks.
 
     Rules:
@@ -409,6 +421,8 @@ def chunk_blocks(blocks: list[Block], max_chars: int = 1200, min_chars: int = 20
       - A table is always its own chunk (split by rows if too long).
       - Tiny trailing chunks (< min_chars) are merged into the previous chunk
         of the same section so we don't store near-empty vectors.
+      - Chunks whose top-level heading is in skip_sections (a table of
+        contents) are dropped.
     """
     chunks: list[Chunk] = []
     crumbs: list[tuple[int, str]] = []    # (level, title) stack
@@ -449,6 +463,8 @@ def chunk_blocks(blocks: list[Block], max_chars: int = 1200, min_chars: int = 20
                 flush()
             buf.append(b)
     flush()
+
+    chunks = [c for c in chunks if not _is_navigation(c.section, skip_sections)]
 
     # Merge tiny chunks into their predecessor when they share a section.
     merged: list[Chunk] = []
