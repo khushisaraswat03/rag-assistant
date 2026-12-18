@@ -25,9 +25,12 @@ from typing import Callable
 
 from rag.cache import EmbeddingCache
 from rag.embeddings import BATCH_SIZE, embed_texts
+from rag.generate import Answer, generate, stream_generate
 from rag.ingest import Chunk, ingest_file
+from rag.llm import FAST_MODEL, LLM, Message
+from rag.query import rewrite_query
 from rag.rerank import Reranker
-from rag.retrieval import MODES, retrieve
+from rag.retrieval import MODES, Retrieved, retrieve
 from rag.store import StoredChunk, VectorStore
 
 Progress = Callable[[str], None]   # called with a short status line
@@ -109,12 +112,79 @@ def search(query: str, session_id: str, store: VectorStore,
 
 
 # ---------------------------------------------------------------------------
+# Question answering: rewrite -> retrieve -> generate
+# ---------------------------------------------------------------------------
+
+def _prepare(question: str, session_id: str, store: VectorStore, history, llm: LLM,
+             doc_ids, k, mode, candidates, reranker) -> tuple[str, Retrieved]:
+    """The two steps before generation, shared by ask() and ask_stream().
+    The rewriter uses the fast model; the answer uses `llm` itself."""
+    rw = rewrite_query(question, history, llm.with_model(FAST_MODEL))
+    found = retrieve(rw.standalone, session_id, store, doc_ids=doc_ids, k=k, mode=mode,
+                     candidates=candidates, reranker=reranker)
+    return rw.standalone, found
+
+
+def ask(question: str, session_id: str, store: VectorStore, *,
+        history: list[Message] | None = None, llm: LLM | None = None,
+        doc_ids: list[str] | None = None, k: int = 5, mode: str = "hybrid",
+        candidates: int = 20, reranker: Reranker | None = None) -> Answer:
+    """Answer a question from the session's documents, with citations.
+
+    history: earlier chat messages ({"role", "content"}), used to turn a
+             follow-up into a standalone search query and to keep the thread.
+    """
+    llm = llm or LLM()
+    search_query, found = _prepare(question, session_id, store, history, llm,
+                                   doc_ids, k, mode, candidates, reranker)
+    answer = generate(question, found.chunks, llm, history, standalone=search_query)
+    answer.search_query = search_query
+    return answer
+
+
+def ask_stream(question: str, session_id: str, store: VectorStore, *,
+               history: list[Message] | None = None, llm: LLM | None = None,
+               doc_ids: list[str] | None = None, k: int = 5, mode: str = "hybrid",
+               candidates: int = 20, reranker: Reranker | None = None):
+    """Same as ask(), but yields text pieces as they arrive and the final
+    Answer (with sources) as the last item."""
+    llm = llm or LLM()
+    search_query, found = _prepare(question, session_id, store, history, llm,
+                                   doc_ids, k, mode, candidates, reranker)
+    for item in stream_generate(question, found.chunks, llm, history, standalone=search_query):
+        if isinstance(item, Answer):
+            item.search_query = search_query
+        yield item
+
+
+# ---------------------------------------------------------------------------
 # CLI
 #   python -m rag.pipeline index sample.pdf
 #   python -m rag.pipeline list
 #   python -m rag.pipeline search "how does chunk size affect retrieval?"
+#   python -m rag.pipeline ask "what is QLoRA?"
+#   python -m rag.pipeline chat            (multi-turn, remembers the thread)
 #   python -m rag.pipeline delete <doc_id>
 # ---------------------------------------------------------------------------
+
+def _print_sources(answer: Answer) -> None:
+    print("\nsources:")
+    for s in answer.sources:
+        mark = "*" if s.cited else " "
+        print(f" {mark}[{s.n}] {s.citation}")
+    if answer.search_query and answer.search_query != answer.question:
+        print(f"\nsearched for: {answer.search_query}")
+
+
+def _stream_to_terminal(gen) -> Answer:
+    answer = None
+    for item in gen:
+        if isinstance(item, Answer):
+            answer = item
+        else:
+            print(item, end="", flush=True)
+    print()
+    return answer
 
 def _main(argv: list[str] | None = None) -> int:
     import argparse
@@ -142,6 +212,17 @@ def _main(argv: list[str] | None = None) -> int:
     p.add_argument("--mode", choices=MODES, default="hybrid")
     p.add_argument("--candidates", type=int, default=20, help="top-N per retriever before fusion")
     p.add_argument("--no-rerank", action="store_true", help="return the fused order, skip the cross-encoder")
+
+    for name, help_ in (("ask", "answer one question with citations"),
+                        ("chat", "interactive multi-turn session")):
+        p = sub.add_parser(name, help=help_)
+        if name == "ask":
+            p.add_argument("question")
+        p.add_argument("-k", type=int, default=5)
+        p.add_argument("--doc", action="append", help="restrict to this doc_id (repeatable)")
+        p.add_argument("--mode", choices=MODES, default="hybrid")
+        p.add_argument("--no-rerank", action="store_true")
+        p.add_argument("--model", default=None, help="Groq model for answers (default: GROQ_MODEL)")
 
     args = ap.parse_args(argv)
     store = VectorStore(path=args.qdrant)
@@ -178,6 +259,21 @@ def _main(argv: list[str] | None = None) -> int:
             via = "+".join(result.found_by.get((h.doc_id, h.chunk_index), []))
             print(f"\n[{i}] score={h.score:.3f}  via={via}  {h.citation}")
             print(h.text[:300] + ("..." if len(h.text) > 300 else ""))
+
+    elif args.cmd in ("ask", "chat"):
+        llm = LLM(model=args.model)
+        reranker = None if args.no_rerank else Reranker()
+        opts = dict(llm=llm, doc_ids=args.doc, k=args.k, mode=args.mode, reranker=reranker)
+        history: list[Message] = []
+        questions = [args.question] if args.cmd == "ask" else iter(lambda: input("\nyou> ").strip(), "exit")
+        for q in questions:
+            if not q:
+                continue
+            t0 = time.perf_counter()
+            answer = _stream_to_terminal(ask_stream(q, args.session, store, history=history, **opts))
+            _print_sources(answer)
+            print(f"({time.perf_counter() - t0:.1f}s, {answer.model})")
+            history += [{"role": "user", "content": q}, {"role": "assistant", "content": answer.text}]
     return 0
 
 
