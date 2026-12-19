@@ -1,0 +1,40 @@
+{"id": "q01", "kind": "keyword", "question": "What is QLoRA?", "gold": ["QLoRA enhances LoRA"]}
+{"id": "q02", "kind": "paraphrase", "question": "How can I fine-tune a huge model on a single consumer GPU?", "gold": ["4-bit precision", "reduces GPU memory usage"]}
+{"id": "q03", "kind": "keyword", "question": "What does the KV cache store?", "gold": ["Key-Value (KV) cache stores"]}
+{"id": "q04", "kind": "paraphrase", "question": "Why does generating each new token not recompute attention for all the earlier tokens?", "gold": ["reuses cached representations"]}
+{"id": "q05", "kind": "keyword", "question": "Compare DPO with RLHF.", "gold": ["DPO directly optimizes preference data"]}
+{"id": "q06", "kind": "direct", "question": "What is RLHF and what are its steps?", "gold": ["Humans rank responses", "RLHF uses reward models"]}
+{"id": "q07", "kind": "keyword", "question": "Which tokenizer is used in BERT?", "gold": ["Used in BERT"]}
+{"id": "q08", "kind": "paraphrase", "question": "How does a model split the word 'unbelievable' into pieces?", "gold": ["unbelievable"]}
+{"id": "q09", "kind": "direct", "question": "What is the difference between word embeddings and contextual embeddings?", "gold": ["Same vector for different meanings"]}
+{"id": "q10", "kind": "paraphrase", "question": "Why would the word 'bank' get different vectors in different sentences?", "gold": ["river bank"]}
+{"id": "q11", "kind": "direct", "question": "What is the context window and what does a larger one cost?", "gold": ["maximum number of tokens an LLM can process"]}
+{"id": "q12", "kind": "direct", "question": "Give examples of encoder-only, decoder-only and encoder-decoder models.", "gold": ["Example: T5, BART"]}
+{"id": "q13", "kind": "direct", "question": "What is perplexity and what are its limitations?", "gold": ["Perplexity measures how well"]}
+{"id": "q14", "kind": "direct", "question": "How do temperature, top-k and top-p sampling differ?", "gold": ["cumulative probability exceeds p"]}
+{"id": "q15", "kind": "paraphrase", "question": "Which generation setting should I lower to make answers more predictable and factual?", "gold": ["deterministic, factual"]}
+{"id": "q16", "kind": "direct", "question": "Explain zero-shot, one-shot and few-shot learning.", "gold": ["The model receives one example"]}
+{"id": "q17", "kind": "keyword", "question": "What is chain-of-thought prompting?", "gold": ["reason step by step"]}
+{"id": "q18", "kind": "paraphrase", "question": "The model keeps making up facts that sound real. What can I do about it?", "gold": ["Hallucination occurs when"]}
+{"id": "q19", "kind": "direct", "question": "How does function calling let an LLM use external APIs?", "gold": ["calls a defined function or API"]}
+{"id": "q20", "kind": "direct", "question": "What data formats are used for fine-tuning datasets?", "gold": ["JSON instruction-response pairs"]}
+{"id": "q21", "kind": "keyword", "question": "What is INT4 quantization used for?", "gold": ["INT4: extreme compression"]}
+{"id": "q22", "kind": "paraphrase", "question": "How can I shrink a model's memory footprint at inference time?", "gold": ["Quantization reduces numerical precision", "quantization (INT8/INT4) to reduce memory footprint"]}
+{"id": "q23", "kind": "direct", "question": "What metrics are used to evaluate a fine-tuned LLM?", "gold": ["BLEU/ROUGE"]}
+{"id": "q24", "kind": "paraphrase", "question": "After training on my own data the model forgot its general knowledge. Why, and how do I prevent it?", "gold": ["Catastrophic forgetting occurs"]}
+{"id": "q25", "kind": "direct", "question": "When should I fine-tune instead of doing prompt engineering?", "gold": ["Use fine-tuning when"]}
+{"id": "q26", "kind": "keyword", "question": "How does LoRA work?", "gold": ["inserts small trainable matrices"]}
+{"id": "q27", "kind": "direct", "question": "Compare PEFT methods such as prefix tuning and adapters.", "gold": ["Prefix Tuning prepends"]}
+{"id": "q28", "kind": "keyword", "question": "What is the Lost in the Middle problem?", "gold": ["beginning and end of long context windows"]}
+{"id": "q29", "kind": "direct", "question": "What are the stages of a RAG pipeline?", "gold": ["Augmented prompt"]}
+{"id": "q30", "kind": "keyword", "question": "Compare Pinecone, Weaviate, Chroma, Milvus and FAISS.", "gold": ["fully managed, scalable, cloud-native"]}
+{"id": "q31", "kind": "direct", "question": "How do chunk size and overlap affect retrieval?", "gold": ["Overlap prevents context loss"]}
+{"id": "q32", "kind": "direct", "question": "What is hybrid search and how are dense and sparse retrieval combined?", "gold": ["sparse retrieval using BM25"]}
+{"id": "q33", "kind": "paraphrase", "question": "When is matching exact words better than searching by meaning?", "gold": ["matches exact terms"]}
+{"id": "q34", "kind": "direct", "question": "How is re-ranking with a cross-encoder used in RAG?", "gold": ["re-rank using cross-encoder models"]}
+{"id": "q35", "kind": "direct", "question": "Which metrics evaluate a RAG system?", "gold": ["Mean Reciprocal Rank"]}
+{"id": "q36", "kind": "paraphrase", "question": "How would you serve ten thousand people chatting with a support bot at the same time?", "gold": ["Kafka/RabbitMQ"]}
+{"id": "q37", "kind": "keyword", "question": "What is SSE used for in LLM apps?", "gold": ["Server-Sent Events"]}
+{"id": "q38", "kind": "paraphrase", "question": "How do you decide whether a request goes to a small cheap model or a big expensive one?", "gold": ["request classifier"]}
+{"id": "q39", "kind": "paraphrase", "question": "How do I stop my LLM API bill from exploding?", "gold": ["budget alerts"]}
+{"id": "q40", "kind": "direct", "question": "How do you implement guardrails for LLM outputs?", "gold": ["jailbreak detection"]}

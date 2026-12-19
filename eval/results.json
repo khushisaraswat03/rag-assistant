@@ -1,0 +1,2107 @@
+{
+  "stages": [
+    "dense",
+    "bm25",
+    "hybrid",
+    "rerank"
+  ],
+  "k": 10,
+  "candidates": 20,
+  "n_chunks": 53,
+  "reranker": "BAAI/bge-reranker-base",
+  "results": [
+    {
+      "id": "q01",
+      "kind": "keyword",
+      "question": "What is QLoRA?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 31.10861201,
+      "rerank_seconds": 30.413813373999915
+    },
+    {
+      "id": "q02",
+      "kind": "paraphrase",
+      "question": "How can I fine-tune a huge model on a single consumer GPU?",
+      "relevant": 2,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 9.834625237999944,
+      "rerank_seconds": 9.042090183999903
+    },
+    {
+      "id": "q03",
+      "kind": "keyword",
+      "question": "What does the KV cache store?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 6.328684357999919,
+      "rerank_seconds": 5.550405406999971
+    },
+    {
+      "id": "q04",
+      "kind": "paraphrase",
+      "question": "Why does generating each new token not recompute attention for all the earlier tokens?",
+      "relevant": 1,
+      "rank": {
+        "dense": 2,
+        "bm25": 2,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 0.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 0.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 0.5,
+        "bm25": 0.5,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 10.385993927000072,
+      "rerank_seconds": 9.93372237299991
+    },
+    {
+      "id": "q05",
+      "kind": "keyword",
+      "question": "Compare DPO with RLHF.",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 8.380971552000005,
+      "rerank_seconds": 7.920473300000026
+    },
+    {
+      "id": "q06",
+      "kind": "direct",
+      "question": "What is RLHF and what are its steps?",
+      "relevant": 2,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 7.505528709000032,
+      "rerank_seconds": 6.762695295999947
+    },
+    {
+      "id": "q07",
+      "kind": "keyword",
+      "question": "Which tokenizer is used in BERT?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 2,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 0.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 0.5,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 8.773688801000048,
+      "rerank_seconds": 8.317944390999969
+    },
+    {
+      "id": "q08",
+      "kind": "paraphrase",
+      "question": "How does a model split the word 'unbelievable' into pieces?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 3,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 0.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 0.3333333333333333,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 11.979824067000095,
+      "rerank_seconds": 11.151346568000008
+    },
+    {
+      "id": "q09",
+      "kind": "direct",
+      "question": "What is the difference between word embeddings and contextual embeddings?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 8.646303870999986,
+      "rerank_seconds": 7.827836346000026
+    },
+    {
+      "id": "q10",
+      "kind": "paraphrase",
+      "question": "Why would the word 'bank' get different vectors in different sentences?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 9.218211881999991,
+      "rerank_seconds": 8.749390780999988
+    },
+    {
+      "id": "q11",
+      "kind": "direct",
+      "question": "What is the context window and what does a larger one cost?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 10.632747766999955,
+      "rerank_seconds": 9.89713631699999
+    },
+    {
+      "id": "q12",
+      "kind": "direct",
+      "question": "Give examples of encoder-only, decoder-only and encoder-decoder models.",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 13.620428665999952,
+      "rerank_seconds": 13.154434631000072
+    },
+    {
+      "id": "q13",
+      "kind": "direct",
+      "question": "What is perplexity and what are its limitations?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 8.005532363000043,
+      "rerank_seconds": 7.535018942999955
+    },
+    {
+      "id": "q14",
+      "kind": "direct",
+      "question": "How do temperature, top-k and top-p sampling differ?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 8.981784724000022,
+      "rerank_seconds": 8.50055356100006
+    },
+    {
+      "id": "q15",
+      "kind": "paraphrase",
+      "question": "Which generation setting should I lower to make answers more predictable and factual?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 13.543212154999992,
+      "rerank_seconds": 12.696071705999998
+    },
+    {
+      "id": "q16",
+      "kind": "direct",
+      "question": "Explain zero-shot, one-shot and few-shot learning.",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 16.807460714000058,
+      "rerank_seconds": 16.30704884499994
+    },
+    {
+      "id": "q17",
+      "kind": "keyword",
+      "question": "What is chain-of-thought prompting?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 9.862988823000023,
+      "rerank_seconds": 9.234577477000016
+    },
+    {
+      "id": "q18",
+      "kind": "paraphrase",
+      "question": "The model keeps making up facts that sound real. What can I do about it?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": null,
+        "hybrid": 10,
+        "rerank": null
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0
+        },
+        "hybrid": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0
+        },
+        "rerank": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 0.0,
+        "hybrid": 0.0,
+        "rerank": 0.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 0.0,
+        "hybrid": 0.1,
+        "rerank": 0.0
+      },
+      "seconds": 10.82619530799991,
+      "rerank_seconds": 10.018345296000007
+    },
+    {
+      "id": "q19",
+      "kind": "direct",
+      "question": "How does function calling let an LLM use external APIs?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 9.396126656999968,
+      "rerank_seconds": 8.946185488999959
+    },
+    {
+      "id": "q20",
+      "kind": "direct",
+      "question": "What data formats are used for fine-tuning datasets?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 9.053206593000027,
+      "rerank_seconds": 8.264878797999927
+    },
+    {
+      "id": "q21",
+      "kind": "keyword",
+      "question": "What is INT4 quantization used for?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 8.65757011400001,
+      "rerank_seconds": 7.8524688420000075
+    },
+    {
+      "id": "q22",
+      "kind": "paraphrase",
+      "question": "How can I shrink a model's memory footprint at inference time?",
+      "relevant": 2,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 9.766699789000086,
+      "rerank_seconds": 9.325552980999987
+    },
+    {
+      "id": "q23",
+      "kind": "direct",
+      "question": "What metrics are used to evaluate a fine-tuned LLM?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 7.699895470000001,
+      "rerank_seconds": 7.272156129999985
+    },
+    {
+      "id": "q24",
+      "kind": "paraphrase",
+      "question": "After training on my own data the model forgot its general knowledge. Why, and how do I prevent it?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 10.282210345999943,
+      "rerank_seconds": 9.523043661999964
+    },
+    {
+      "id": "q25",
+      "kind": "direct",
+      "question": "When should I fine-tune instead of doing prompt engineering?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 8.790779940999983,
+      "rerank_seconds": 8.041300057999933
+    },
+    {
+      "id": "q26",
+      "kind": "keyword",
+      "question": "How does LoRA work?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 2,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 0.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 0.5,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 6.529473115999963,
+      "rerank_seconds": 6.061285655000006
+    },
+    {
+      "id": "q27",
+      "kind": "direct",
+      "question": "Compare PEFT methods such as prefix tuning and adapters.",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 7.368442161999951,
+      "rerank_seconds": 6.919542515999979
+    },
+    {
+      "id": "q28",
+      "kind": "keyword",
+      "question": "What is the Lost in the Middle problem?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 6.862491923999983,
+      "rerank_seconds": 6.1012382449999905
+    },
+    {
+      "id": "q29",
+      "kind": "direct",
+      "question": "What are the stages of a RAG pipeline?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 7.231573216000015,
+      "rerank_seconds": 6.777441341999975
+    },
+    {
+      "id": "q30",
+      "kind": "keyword",
+      "question": "Compare Pinecone, Weaviate, Chroma, Milvus and FAISS.",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 6.55646827299995,
+      "rerank_seconds": 6.1243307109999705
+    },
+    {
+      "id": "q31",
+      "kind": "direct",
+      "question": "How do chunk size and overlap affect retrieval?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 6.232272137999985,
+      "rerank_seconds": 5.811667879999959
+    },
+    {
+      "id": "q32",
+      "kind": "direct",
+      "question": "What is hybrid search and how are dense and sparse retrieval combined?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 7.164573985999937,
+      "rerank_seconds": 6.375674292000099
+    },
+    {
+      "id": "q33",
+      "kind": "paraphrase",
+      "question": "When is matching exact words better than searching by meaning?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 2,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 0.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 0.5,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 7.986244336000027,
+      "rerank_seconds": 7.275759715000049
+    },
+    {
+      "id": "q34",
+      "kind": "direct",
+      "question": "How is re-ranking with a cross-encoder used in RAG?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 7.611957566000001,
+      "rerank_seconds": 7.1456619260000025
+    },
+    {
+      "id": "q35",
+      "kind": "direct",
+      "question": "Which metrics evaluate a RAG system?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 6.296237311000027,
+      "rerank_seconds": 5.848740031000034
+    },
+    {
+      "id": "q36",
+      "kind": "paraphrase",
+      "question": "How would you serve ten thousand people chatting with a support bot at the same time?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 10,
+        "hybrid": 2,
+        "rerank": 4
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0
+        },
+        "hybrid": {
+          "1": 0.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 0.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 0.1,
+        "hybrid": 0.5,
+        "rerank": 0.25
+      },
+      "seconds": 9.764448293999976,
+      "rerank_seconds": 9.007554535000054
+    },
+    {
+      "id": "q37",
+      "kind": "keyword",
+      "question": "What is SSE used for in LLM apps?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 10.573484571999984,
+      "rerank_seconds": 10.12724128299999
+    },
+    {
+      "id": "q38",
+      "kind": "paraphrase",
+      "question": "How do you decide whether a request goes to a small cheap model or a big expensive one?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 6,
+        "hybrid": 2,
+        "rerank": 2
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 0.0,
+          "3": 0.0,
+          "5": 0.0
+        },
+        "hybrid": {
+          "1": 0.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 0.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 0.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 0.16666666666666666,
+        "hybrid": 0.5,
+        "rerank": 0.5
+      },
+      "seconds": 9.997692205999897,
+      "rerank_seconds": 9.559711192999998
+    },
+    {
+      "id": "q39",
+      "kind": "paraphrase",
+      "question": "How do I stop my LLM API bill from exploding?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 2,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 0.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 0.5,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 9.39087792600003,
+      "rerank_seconds": 8.966633976000026
+    },
+    {
+      "id": "q40",
+      "kind": "direct",
+      "question": "How do you implement guardrails for LLM outputs?",
+      "relevant": 1,
+      "rank": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "hit": {
+        "dense": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "bm25": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hybrid": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "rerank": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        }
+      },
+      "recall5": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "rr": {
+        "dense": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "rerank": 1.0
+      },
+      "seconds": 8.538608907000025,
+      "rerank_seconds": 8.074006663999967
+    }
+  ],
+  "summary": {
+    "dense": {
+      "n": 40,
+      "hit": {
+        "1": 0.975,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "recall5": 1.0,
+      "mrr": 0.9875
+    },
+    "bm25": {
+      "n": 40,
+      "hit": {
+        "1": 0.775,
+        "3": 0.925,
+        "5": 0.925
+      },
+      "recall5": 0.925,
+      "mrr": 0.8525
+    },
+    "hybrid": {
+      "n": 40,
+      "hit": {
+        "1": 0.925,
+        "3": 0.975,
+        "5": 0.975
+      },
+      "recall5": 0.975,
+      "mrr": 0.9525
+    },
+    "rerank": {
+      "n": 40,
+      "hit": {
+        "1": 0.925,
+        "3": 0.95,
+        "5": 0.975
+      },
+      "recall5": 0.975,
+      "mrr": 0.94375
+    }
+  },
+  "by_kind": {
+    "direct": {
+      "dense": {
+        "n": 18,
+        "hit": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "recall5": 1.0,
+        "mrr": 1.0
+      },
+      "bm25": {
+        "n": 18,
+        "hit": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "recall5": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "n": 18,
+        "hit": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "recall5": 1.0,
+        "mrr": 1.0
+      },
+      "rerank": {
+        "n": 18,
+        "hit": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "recall5": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "keyword": {
+      "dense": {
+        "n": 10,
+        "hit": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "recall5": 1.0,
+        "mrr": 1.0
+      },
+      "bm25": {
+        "n": 10,
+        "hit": {
+          "1": 0.8,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "recall5": 1.0,
+        "mrr": 0.9
+      },
+      "hybrid": {
+        "n": 10,
+        "hit": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "recall5": 1.0,
+        "mrr": 1.0
+      },
+      "rerank": {
+        "n": 10,
+        "hit": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "recall5": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "paraphrase": {
+      "dense": {
+        "n": 12,
+        "hit": {
+          "1": 0.9166666666666666,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "recall5": 1.0,
+        "mrr": 0.9583333333333334
+      },
+      "bm25": {
+        "n": 12,
+        "hit": {
+          "1": 0.4166666666666667,
+          "3": 0.75,
+          "5": 0.75
+        },
+        "recall5": 0.75,
+        "mrr": 0.5916666666666667
+      },
+      "hybrid": {
+        "n": 12,
+        "hit": {
+          "1": 0.75,
+          "3": 0.9166666666666666,
+          "5": 0.9166666666666666
+        },
+        "recall5": 0.9166666666666666,
+        "mrr": 0.8416666666666667
+      },
+      "rerank": {
+        "n": 12,
+        "hit": {
+          "1": 0.75,
+          "3": 0.8333333333333334,
+          "5": 0.9166666666666666
+        },
+        "recall5": 0.9166666666666666,
+        "mrr": 0.8125
+      }
+    }
+  },
+  "mean_seconds": 9.654853244449995,
+  "mean_rerank_seconds": 9.060374517999989,
+  "run_date": "2026-12-19"
+}
