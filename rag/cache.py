@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import sqlite3
+import threading
 from pathlib import Path
 
 import numpy as np
@@ -23,10 +24,20 @@ DEFAULT_PATH = Path(".cache") / "embeddings.sqlite"
 
 
 class EmbeddingCache:
+    """Safe to share between threads.
+
+    Python's sqlite3 refuses, by default, to use a connection from a thread
+    other than the one that opened it. The API opens the cache once at startup
+    (event-loop thread) and uses it from the request thread pool, so the check
+    is switched off and one lock serialises access instead. The lock is what
+    actually makes it safe: a connection is not thread-safe on its own.
+    """
+
     def __init__(self, path: str | Path = DEFAULT_PATH):
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(str(path))
+        self.conn = sqlite3.connect(str(path), check_same_thread=False)
+        self._lock = threading.Lock()
         self.conn.execute(
             "CREATE TABLE IF NOT EXISTS vectors (key TEXT PRIMARY KEY, dims INTEGER, vec BLOB)"
         )
@@ -46,27 +57,31 @@ class EmbeddingCache:
         found: dict[str, np.ndarray] = {}
         # SQLite limits the number of bound parameters per statement, so look
         # keys up in slices of 500.
-        for start in range(0, len(keys), 500):
-            part = keys[start:start + 500]
-            marks = ",".join("?" * len(part))
-            rows = self.conn.execute(
-                f"SELECT key, dims, vec FROM vectors WHERE key IN ({marks})", part
-            ).fetchall()
-            for key, dims, blob in rows:
-                found[key] = np.frombuffer(blob, dtype=np.float32).reshape(dims)
-        self.hits += len(found)
-        self.misses += len(keys) - len(found)
+        with self._lock:
+            for start in range(0, len(keys), 500):
+                part = keys[start:start + 500]
+                marks = ",".join("?" * len(part))
+                rows = self.conn.execute(
+                    f"SELECT key, dims, vec FROM vectors WHERE key IN ({marks})", part
+                ).fetchall()
+                for key, dims, blob in rows:
+                    found[key] = np.frombuffer(blob, dtype=np.float32).reshape(dims)
+            self.hits += len(found)
+            self.misses += len(keys) - len(found)
         return found
 
     def put_many(self, items: dict[str, np.ndarray]) -> None:
-        self.conn.executemany(
-            "INSERT OR REPLACE INTO vectors (key, dims, vec) VALUES (?, ?, ?)",
-            [(k, int(v.shape[0]), np.asarray(v, dtype=np.float32).tobytes()) for k, v in items.items()],
-        )
-        self.conn.commit()
+        with self._lock:
+            self.conn.executemany(
+                "INSERT OR REPLACE INTO vectors (key, dims, vec) VALUES (?, ?, ?)",
+                [(k, int(v.shape[0]), np.asarray(v, dtype=np.float32).tobytes()) for k, v in items.items()],
+            )
+            self.conn.commit()
 
     def __len__(self) -> int:
-        return self.conn.execute("SELECT COUNT(*) FROM vectors").fetchone()[0]
+        with self._lock:
+            return self.conn.execute("SELECT COUNT(*) FROM vectors").fetchone()[0]
 
     def close(self) -> None:
-        self.conn.close()
+        with self._lock:
+            self.conn.close()

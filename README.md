@@ -75,6 +75,38 @@ streamlit run streamlit.py
 
 Open the local URL Streamlit prints, upload a document, and start asking questions.
 
+### HTTP API
+
+The rebuilt pipeline (`rag/`) is served by a FastAPI app in `api/`:
+
+```bash
+python -m api                      # http://127.0.0.1:8000, interactive docs at /docs
+# or: uvicorn --factory api.app:create_app --reload
+```
+
+Every route except `/health` takes an `X-Session-Id` header; documents and
+answers are scoped to that id.
+
+| Method | Path                   | What it does                                              |
+| ------ | ---------------------- | --------------------------------------------------------- |
+| POST   | `/documents`           | upload one file (`.pdf .docx .txt .md .csv`), chunk, embed, store |
+| GET    | `/documents`           | list the session's documents                              |
+| DELETE | `/documents/{doc_id}`  | remove one                                                |
+| POST   | `/ask`                 | `{"question", "history"?, "doc_ids"?, "k"?, "mode"?, "rerank"?}` → answer + sources |
+| POST   | `/ask/stream`          | same request, answer streamed as Server-Sent Events (`token`… then `answer`) |
+
+```bash
+curl -s -H "X-Session-Id: me" -F file=@sample.pdf localhost:8000/documents
+curl -s -H "X-Session-Id: me" localhost:8000/documents
+curl -N -H "X-Session-Id: me" -H "Content-Type: application/json" \
+     -d '{"question":"what is chunking?"}' localhost:8000/ask/stream
+```
+
+Environment: `QDRANT_PATH` (local folder, default `.qdrant`) or `QDRANT_URL` +
+`QDRANT_API_KEY` for a server; `RERANK=0` to skip the cross-encoder;
+`UPLOAD_MAX_MB` (default 25). Run a single worker with local Qdrant; the
+folder can be opened by one process only.
+
 ## Known Limitations
 
 Being honest about what this does not do yet:
