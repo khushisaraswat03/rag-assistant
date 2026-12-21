@@ -1,4 +1,4 @@
 -r requirements.txt
 pytest
 reportlab   # generates small PDFs with real tables for the ingestion tests
-httpx       # FastAPI's TestClient drives the API in-process (tests/test_api.py)
+# httpx is in requirements.txt (ui/client.py); FastAPI's TestClient uses it too

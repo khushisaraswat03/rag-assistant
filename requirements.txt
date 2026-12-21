@@ -1,4 +1,5 @@
 streamlit
+httpx         # the Streamlit page talks to the API over HTTP (ui/client.py)
 pdfplumber
 langchain-text-splitters
 faiss-cpu

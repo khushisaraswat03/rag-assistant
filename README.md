@@ -67,13 +67,21 @@ GROQ_API_KEY=your_key_here
 
 If you're deploying on Streamlit Cloud, put the same key in `.streamlit/secrets.toml` or in the app's Secrets settings instead. Both files are gitignored, so the key never gets committed.
 
-Run the app:
+Run the API and the UI (two terminals):
 
 ```bash
-streamlit run streamlit.py
+python -m api                      # the HTTP API on http://127.0.0.1:8000
+streamlit run ui/app.py            # the chat UI on http://localhost:8501
 ```
 
-Open the local URL Streamlit prints, upload a document, and start asking questions.
+Open the local URL Streamlit prints, upload a document in the sidebar, and start
+asking questions. The UI keeps nothing itself: it talks to the API over HTTP
+(`ui/client.py`), and the session id in the URL (`?session=...`) is what scopes
+your documents, so a refresh keeps them and a new tab starts clean. Set
+`API_URL` if the API runs elsewhere.
+
+The original single-process app (TF-IDF + FAISS, no API) is kept as
+`explore/legacy_streamlit_app.py`.
 
 ### HTTP API
 
