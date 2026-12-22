@@ -183,3 +183,14 @@ def test_stream_reports_failures_in_band(client):
         r.read()
     events = sse_events(r)
     assert events[-1][0] == "error" and "provider down" in events[-1][1]["message"]
+
+
+def test_embedding_cache_path_from_env(fake_api, tmp_path, monkeypatch):  # noqa: F811
+    """Docker points EMBED_CACHE_PATH into a volume; the default factory must
+    open the cache there (and create the folder) instead of ./.cache."""
+    path = tmp_path / "cache" / "embeddings.sqlite"
+    monkeypatch.setenv("EMBED_CACHE_PATH", str(path))
+    app = create_app(store=VectorStore(path=":memory:"), llm=fake_llm(reply), rerank=False)
+    with TestClient(app) as c:
+        assert upload(c).status_code == 201
+    assert path.exists()

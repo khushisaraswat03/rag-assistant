@@ -1,0 +1,14 @@
+# Dependencies of the original single-process app (legacy_streamlit_app.py)
+# and the exploration scripts in this folder. Not needed by rag/, api/ or ui/.
+streamlit
+pdfplumber
+groq
+python-dotenv
+numpy
+docx2txt
+langchain-core
+langchain-community
+langchain-text-splitters
+faiss-cpu
+scikit-learn
+rank-bm25

@@ -47,7 +47,7 @@ from fastapi import Depends, FastAPI, File, Header, HTTPException, Request, Resp
 from fastapi.responses import StreamingResponse
 
 from api.schemas import AnswerOut, AskIn, DocumentOut, IndexOut
-from rag.cache import EmbeddingCache
+from rag.cache import DEFAULT_PATH as DEFAULT_CACHE_PATH, EmbeddingCache
 from rag.generate import Answer
 from rag.ingest import EXTRACTORS
 from rag.llm import LLM
@@ -121,6 +121,7 @@ def create_app(store: VectorStore | None = None, llm: LLM | None = None,
     is the production configuration:
         QDRANT_URL / QDRANT_API_KEY   Qdrant server (else local folder QDRANT_PATH, default .qdrant)
         RERANK=0                      skip the cross-encoder (saves ~1 GB RAM and ~9 s per question on CPU)
+        EMBED_CACHE_PATH              SQLite embedding cache (default .cache/embeddings.sqlite)
         UPLOAD_MAX_MB                 upload size limit (default 25)
     Tests pass an in-memory store, a fake LLM, cache=None and rerank=False.
     """
@@ -136,14 +137,15 @@ def create_app(store: VectorStore | None = None, llm: LLM | None = None,
             store=store or VectorStore(path=os.getenv("QDRANT_PATH", ".qdrant")),
             llm=llm or LLM(),
             reranker=Reranker() if rerank else None,
-            cache=EmbeddingCache() if cache is _DEFAULT_CACHE else cache,
+            cache=(EmbeddingCache(os.getenv("EMBED_CACHE_PATH", str(DEFAULT_CACHE_PATH)))
+                   if cache is _DEFAULT_CACHE else cache),
         )
         try:
             yield
         finally:
             app.state.resources.close()
 
-    app = FastAPI(title="Personal RAG assistant", version="0.6.0", lifespan=lifespan)
+    app = FastAPI(title="Personal RAG assistant", version="0.8.0", lifespan=lifespan)
 
     # ---------- health ----------
 

@@ -1,4 +1,6 @@
+# Everything, for a local checkout: pipeline + API, the UI, and the test tools.
 -r requirements.txt
+-r requirements-ui.txt
 pytest
 reportlab   # generates small PDFs with real tables for the ingestion tests
-# httpx is in requirements.txt (ui/client.py); FastAPI's TestClient uses it too
+# httpx (requirements-ui.txt) is also what FastAPI's TestClient uses

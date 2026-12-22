@@ -1,0 +1,22 @@
+# Keep the build context to the code the images run. In particular the
+# secrets (.env, .streamlit/) must never be copied into an image: the API
+# container gets its keys at run time from docker-compose's env_file.
+venv/
+.git/
+.gitignore
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.example
+.streamlit/
+.cache/
+.qdrant/
+explore/
+eval/
+tests/
+sample.pdf
+*.md
+Dockerfile
+.dockerignore
+docker-compose*.yml

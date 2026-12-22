@@ -1,22 +1,21 @@
-streamlit
-httpx         # the Streamlit page talks to the API over HTTP (ui/client.py)
+# The rebuilt pipeline (rag/) and its HTTP API (api/). This is what the `api`
+# Docker image installs. The Streamlit page has its own list
+# (requirements-ui.txt) and the original single-process app keeps its own
+# (explore/requirements-legacy.txt), so neither image carries the other's weight.
+
+# ingestion
 pdfplumber
-langchain-text-splitters
-faiss-cpu
-scikit-learn
-langchain-core
-langchain-community
-rank-bm25
-groq
-python-dotenv
-docx2txt
+python-docx
+# embeddings, vector store, chat model
 google-genai
 qdrant-client
+groq
+python-dotenv
+numpy
 # HTTP API (api/)
 fastapi
 uvicorn[standard]
 python-multipart
-python-docx
 # Reranker (rag/rerank.py). Install the CPU build of torch first to avoid the
 # multi-GB CUDA wheels:  pip install torch --index-url https://download.pytorch.org/whl/cpu
 sentence-transformers

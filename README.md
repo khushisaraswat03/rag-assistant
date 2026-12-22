@@ -56,16 +56,12 @@ git clone <repo-url>
 cd <repo-folder>
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
-pip install -r requirements.txt
+pip install torch --index-url https://download.pytorch.org/whl/cpu   # CPU build, skips the CUDA wheels
+pip install -r requirements-dev.txt                                   # pipeline + API, UI, test tools
 ```
 
-Then add your key. For local runs, make a `.env` file in the project root:
-
-```
-GROQ_API_KEY=your_key_here
-```
-
-If you're deploying on Streamlit Cloud, put the same key in `.streamlit/secrets.toml` or in the app's Secrets settings instead. Both files are gitignored, so the key never gets committed.
+Then add your keys: copy `.env.example` to `.env` and fill in `GOOGLE_API_KEY`
+(Gemini embeddings) and `GROQ_API_KEY` (answers). `.env` is gitignored.
 
 Run the API and the UI (two terminals):
 
@@ -81,7 +77,43 @@ your documents, so a refresh keeps them and a new tab starts clean. Set
 `API_URL` if the API runs elsewhere.
 
 The original single-process app (TF-IDF + FAISS, no API) is kept as
-`explore/legacy_streamlit_app.py`.
+`explore/legacy_streamlit_app.py` (its packages: `explore/requirements-legacy.txt`).
+
+### Run with Docker
+
+The same two processes as two containers, built from one multi-stage
+`Dockerfile` (`api` and `ui` targets) and wired by `docker-compose.yml`:
+
+```bash
+cp .env.example .env            # add GOOGLE_API_KEY and GROQ_API_KEY
+docker compose up --build       # API http://localhost:8000, UI http://localhost:8501
+```
+
+- The `ui` container reaches the API as `http://api:8000` on the compose
+  network and starts only after the API's health check passes.
+- The index (`/data/qdrant`), the embedding cache and the downloaded reranker
+  (`/models`) live in named volumes, so `docker compose down` keeps them and
+  `docker compose down -v` wipes them. Set `HF_CACHE=~/.cache/huggingface` in
+  `.env` to reuse models already on the host instead of downloading 1 GB.
+- `RERANK=0` in `.env` leaves the cross-encoder out (about 1 GB less RAM).
+- Keys are passed at run time (`env_file`), never copied into the image
+  (`.dockerignore` excludes `.env` and `.streamlit/`).
+- The containers run as a non-root user; the API image is CPU-only torch.
+
+To use a Qdrant server instead of the local folder, layer the override file:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.qdrant.yml up --build
+```
+
+It adds a `qdrant` service (dashboard at http://localhost:6333/dashboard) and
+points the API at it with `QDRANT_URL`. With a server the API is no longer the
+single process that owns the data, so it can run more than one worker.
+
+A second override, `docker-compose.hostnet.yml`, runs both containers on the
+host's network (Linux only). Use it when a provider answers the host but not a
+container: Docker's bridge network goes out over IPv4, and on some lines Groq
+only answers over IPv6.
 
 ### HTTP API
 
@@ -112,7 +144,7 @@ curl -N -H "X-Session-Id: me" -H "Content-Type: application/json" \
 
 Environment: `QDRANT_PATH` (local folder, default `.qdrant`) or `QDRANT_URL` +
 `QDRANT_API_KEY` for a server; `RERANK=0` to skip the cross-encoder;
-`UPLOAD_MAX_MB` (default 25). Run a single worker with local Qdrant; the
+`EMBED_CACHE_PATH` (default `.cache/embeddings.sqlite`); `UPLOAD_MAX_MB` (default 25). Run a single worker with local Qdrant; the
 folder can be opened by one process only.
 
 ## Known Limitations

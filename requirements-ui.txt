@@ -1,0 +1,4 @@
+# The Streamlit page (ui/). It talks to the API over HTTP and imports nothing
+# from rag/, so this is all the `ui` Docker image needs.
+streamlit
+httpx

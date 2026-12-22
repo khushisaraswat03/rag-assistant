@@ -1,0 +1,25 @@
+# Optional override: run both containers on the host's network stack.
+#
+#     docker compose -f docker-compose.yml -f docker-compose.hostnet.yml up --build
+#
+# When to use it: a provider that is reachable from the host but not from a
+# container. Docker's bridge network is IPv4-only by default, and even with
+# IPv6 enabled a container gets a private (ULA) address that the resolver
+# ranks below IPv4, so outbound calls take the IPv4 route. On the machine this
+# was built on, api.groq.com refuses the ISP's IPv4 egress with 404 and only
+# answers over IPv6; host networking gives the container the host's addresses.
+#
+# Linux only (on Docker Desktop, host mode means the VM's network). Ports are
+# bound on the host directly, so the `ports:` lists are reset, and the UI
+# reaches the API on loopback instead of through compose DNS.
+
+services:
+  api:
+    network_mode: host
+    ports: !reset []
+
+  ui:
+    network_mode: host
+    ports: !reset []
+    environment:
+      API_URL: http://127.0.0.1:8000

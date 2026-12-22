@@ -1,0 +1,41 @@
+# docker compose up --build         API on http://localhost:8000, UI on http://localhost:8501
+#
+# Keys come from .env (copy .env.example). Data lives in named volumes, so
+# `docker compose down` keeps the index and the downloaded reranker;
+# `docker compose down -v` wipes them.
+
+services:
+  api:
+    build:
+      context: .
+      target: api
+    image: rag-assistant-api
+    env_file: .env                      # GOOGLE_API_KEY, GROQ_API_KEY
+    environment:
+      RERANK: ${RERANK:-1}              # RERANK=0 in .env skips the cross-encoder
+      # QDRANT_PATH, EMBED_CACHE_PATH and HF_HOME are set in the Dockerfile
+      # and point into the two volumes below.
+    volumes:
+      - rag-data:/data                  # Qdrant collection + embedding cache
+      - ${HF_CACHE:-hf-models}:/models  # the reranker; HF_CACHE=~/.cache/huggingface reuses the host's copy
+    ports:
+      - "8000:8000"
+    # One container, one worker: a local-mode Qdrant folder can be opened by
+    # one process only. docker-compose.qdrant.yml swaps in a Qdrant server.
+
+  ui:
+    build:
+      context: .
+      target: ui
+    image: rag-assistant-ui
+    environment:
+      API_URL: http://api:8000          # the service name resolves on the compose network
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy      # waits for the Dockerfile's HEALTHCHECK
+
+volumes:
+  rag-data:
+  hf-models:
